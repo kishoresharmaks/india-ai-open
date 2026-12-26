@@ -33,7 +33,13 @@ export function createRateLimiter(options: {
 
     const now = Date.now();
     const cutoff = now - options.windowMs;
-    const identity = req.user?.sub || req.ip || req.socket.remoteAddress || 'unknown';
+    const authHeader = req.header('authorization');
+    const identity =
+      req.user?.sub ||
+      (authHeader && authHeader.length > 16 ? `tok:${authHeader.slice(-24)}` : null) ||
+      req.ip ||
+      req.socket.remoteAddress ||
+      'unknown';
     const key = `${options.keyPrefix}:${identity}`;
 
     let bucket = buckets.get(key);

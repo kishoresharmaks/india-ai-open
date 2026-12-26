@@ -81,8 +81,10 @@ export function createTomatoApp(config: AppConfig): TomatoAppContext {
       req.path === '/ready' ||
       req.path === '/docs' ||
       req.path === '/openapi.json' ||
+      req.path === '/ops/metrics' ||
+      req.path === '/ops/surge' ||
       req.path.endsWith('/location') ||
-      req.path.startsWith('/api/eval'),
+      req.path.startsWith('/eval'),
   });
   app.use('/api', globalLimiter);
 
